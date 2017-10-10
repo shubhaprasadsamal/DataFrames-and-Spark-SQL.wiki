@@ -45,17 +45,21 @@ ordersDF.select("order_id","order_date").take(10).foreach(println)
 Regular Import:
 
 Import org.apache.spark.SparkConf
+
 Import org.apache.spark.SparkContext
 
 OR
 
 Import org.apache.spark.{SparkConf, SparkContext}
+
 val conf = new SparkConf().SetAppName("DataFrames").SetMaster("local")
+
 val sc = new SparkContext(conf)
 
 SQLCOntext Import:
 
 Import org.apache.spark.SQLContext
+
 val sqlcontext = new SQLContext(sc)
 
 
