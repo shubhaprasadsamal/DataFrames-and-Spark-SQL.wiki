@@ -41,6 +41,10 @@ ordersDF.select("order_id","order_date").take(10).foreach(println)
 
 ordersDF.printSchema()
 
+ordersDF.filter(ordersDF("order_status")==="COMPLETE").show()
+
+ordersDF.filter(ordersDF("order_status")==="COMPLETE" or ordersDF("order_status")==="CLOSED").show()
+
 ### SQLContext accessing DataFrames:
 
 ###Regular Import:
@@ -96,3 +100,34 @@ val ordersDF = orders.map(rec => {
 ordersDF.registerTempTable("orders")
 
 sqlcontext.sql("select * from orders limit 10").collect().foreach(println)
+
+5. Load
+
+
+case class Orders(
+     | order_id: Int,
+     | order_date: String,
+     | order_customer_id: Int,
+     | order_status: String);
+
+val orders = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+val ordersDF = orders.map(rec=> {
+     | val r = rec.split(",")
+     | Orders(r(0).toInt,r(1),r(2).toInt,r(3))
+     | }).toDF
+
+case class Order_items(
+     | order_item_id: Int,
+     | order_item_order_id: Int,
+     | order_item_product_id: Int,
+     | order_item_quantity: Int,
+     | order_item_subtotal: Double,
+     | order_item_product_price: Double);
+
+val order_items = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+
+val order_itemsDF = orders.map(rec=> {
+     | val r = rec.split(",")
+     | Order_items(r(0).toInt,r(1).toInt,r(2).toInt,r(3).toInt,r(4).toDouble,r(5).toDouble)
+     | }).toDF
