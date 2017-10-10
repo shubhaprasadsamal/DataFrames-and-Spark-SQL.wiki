@@ -139,11 +139,27 @@ sqlcontext.sql("select * from orders limit 10").collect().foreach(println)
 
 5. val order_items = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
 
-6.val order_itemsDF = orders.map(rec=> {
+6. val order_itemsDF = orders.map(rec=> {
 
      | val r = rec.split(",")
 
      | Order_items(r(0).toInt,r(1).toInt,r(2).toInt,r(3).toInt,r(4).toDouble,r(5).toDouble)
 
      | }).toDF
+
+7. Filter ordersDF with COMPLETED and CLOSED data:
+
+val ordersDFFilter = ordersDF.filter(ordersDF("order_status")==="COMPLETE" or ordersDF("order_status")==="CLOSED")
+
+8. Join filtered ordersDF and order_itemsDF:
+
+val ordersJoin = ordersDFFilter.join(order_itemsDF,
+
+     | ordersDFFilter("order_id") === order_itemsDF("order_item_order_id"))
+
+9. ordersJoin.printSchema()
+
+10. import org.apache.spark.sql.functions._
+
+11. orderJoin.groupBy("Order_status").agg(sum("order_item_subtotal")).show()
 
