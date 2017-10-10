@@ -2,6 +2,9 @@ Welcome to the DataFrames-and-Spark-SQL wiki!
 
 ### Data Frames
 
+
+### Data Frames Operations:
+
 1. Create the structure of the class:
 
 case class Orders(
@@ -30,4 +33,29 @@ val ordersDF = orders.map(rec => {
 
      | }).toDF
 
-4. 
+ordersDF.show(5)
+
+ordersDF.select("order_id").take(10).foreach(println)
+
+ordersDF.select("order_id","order_date").take(10).foreach(println)
+
+
+### SQLContext accessing DataFrames:
+
+Regular Import:
+
+Import org.apache.spark.SparkConf
+Import org.apache.spark.SparkContext
+
+OR
+
+Import org.apache.spark.{SparkConf, SparkContext}
+val conf = new SparkConf().SetAppName("DataFrames").SetMaster("local")
+val sc = new SparkContext(conf)
+
+SQLCOntext Import:
+
+Import org.apache.spark.SQLContext
+val sqlcontext = new SQLContext(sc)
+
+
