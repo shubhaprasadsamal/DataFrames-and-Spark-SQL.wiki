@@ -101,33 +101,49 @@ ordersDF.registerTempTable("orders")
 
 sqlcontext.sql("select * from orders limit 10").collect().foreach(println)
 
-5. Load
+### Problem Statement:- Calculate the Revenue for closed and completed order for each day
 
+1. case class Orders(
 
-case class Orders(
      | order_id: Int,
+
      | order_date: String,
+
      | order_customer_id: Int,
+
      | order_status: String);
 
-val orders = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+2. val orders = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
 
-val ordersDF = orders.map(rec=> {
+3. val ordersDF = orders.map(rec=> {
+
      | val r = rec.split(",")
+
      | Orders(r(0).toInt,r(1),r(2).toInt,r(3))
+
      | }).toDF
 
-case class Order_items(
+4. case class Order_items(
+
      | order_item_id: Int,
+
      | order_item_order_id: Int,
+
      | order_item_product_id: Int,
+
      | order_item_quantity: Int,
+
      | order_item_subtotal: Double,
+
      | order_item_product_price: Double);
 
-val order_items = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
+5. val order_items = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/order_items")
 
-val order_itemsDF = orders.map(rec=> {
+6.val order_itemsDF = orders.map(rec=> {
+
      | val r = rec.split(",")
+
      | Order_items(r(0).toInt,r(1).toInt,r(2).toInt,r(3).toInt,r(4).toDouble,r(5).toDouble)
+
      | }).toDF
+
