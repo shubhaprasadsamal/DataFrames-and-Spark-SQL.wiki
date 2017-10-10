@@ -16,4 +16,18 @@ case class Orders(
 
      | );
 
-2. Load the data into class
+2. Create the RDD of the data:
+
+val orders = sc.textFile("file:///home/shubhaprasadsamal/data/retail_db/orders")
+
+3. Load the RDD into class:
+
+val ordersDF = orders.map(rec => {
+
+     | val r = rec.split(",")
+
+     | Orders(r(0).toInt,r(1),r(2).toInt,r(3))
+
+     | }).toDF
+
+4. 
