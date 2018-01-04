@@ -57,7 +57,7 @@ OR
 
 Import org.apache.spark.{SparkConf, SparkContext}
 
-val conf = new SparkConf().SetAppName("DataFrames").SetMaster("local")
+val conf = new SparkConf().setAppName("DataFrames").setMaster("local")
 
 val sc = new SparkContext(conf)
 
